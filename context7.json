@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Tenki Sandbox",
+  "description": "Disposable Linux microVM sandboxes for AI agents. Go, TypeScript (@tenkicloud/sandbox) and Python (tenki-sandbox) SDKs plus CLI.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFiles": [
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "rules": [
+    "Every agent task runs in its own isolated, disposable microVM. Do not assume shared state, files, or processes persist across separate sessions.",
+    "Prefer the official SDKs over raw HTTP: Python `tenki-sandbox` (PyPI) or TypeScript `@tenkicloud/sandbox` (npm). Both target the same Sandbox API surface.",
+    "Authenticate with the `TENKI_API_KEY` environment variable. Never hard-code an API key in sample code.",
+    "Sessions are billed per second and are destroyed on close. Always close the session, or use a context manager / `try/finally`, to release the microVM.",
+    "The legacy gRPC/proto surface at tenki.cloud/proto is retired (returns 404). Use the SDKs or the documented HTTP API; do not generate clients against the old .proto path."
+  ]
+}
